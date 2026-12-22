@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARCHITECT — Architecture Academy</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#101820;
+  --panel:#192832;
+  --panel2:#223541;
+  --gold:#d5b17b;
+  --text:#f1efe9;
+  --muted:#a4b0b5;
+  --line:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+aside{width:245px;background:#111d26;border-right:1px solid var(--line);padding:25px 17px;position:fixed;height:100vh;display:flex;flex-direction:column;z-index:5}
+.brand{font:800 21px Manrope;letter-spacing:3px;padding:10px;color:var(--gold)}
+.brand small{display:block;color:var(--muted);font:10px 'DM Sans';letter-spacing:2px;margin-top:5px}
+.nav-title{font-size:10px;color:#778991;letter-spacing:2px;margin:30px 12px 10px}
+nav{display:grid;gap:5px}
+nav button{background:none;border:0;color:#aeb9bd;text-align:left;padding:13px;border-radius:9px;font-size:13px}
+nav button:hover,nav button.active{background:#293b46;color:var(--gold)}
+main{margin-left:245px;width:calc(100% - 245px);padding:0 38px 45px}
+header{height:75px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+header span{color:var(--muted);font-size:12px}
+.avatar{background:#344b57;color:var(--gold);border-radius:50%;padding:10px}
+.page{display:none;padding-top:35px;animation:appear .25s}
+.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.eyebrow{color:var(--gold);font-size:10px;letter-spacing:2.5px;text-transform:uppercase}
+h1{font:800 clamp(35px,5vw,58px)/1.05 Manrope;letter-spacing:-2px;margin:14px 0}
+h2{font:700 23px Manrope}
+h3{font:700 16px Manrope}
+p{color:var(--muted);font-size:13px;line-height:1.7}
+.hero{min-height:390px;border-radius:20px;padding:42px;display:flex;align-items:end;background:linear-gradient(90deg,rgba(10,18,24,.94),rgba(10,18,24,.25)),url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85') center/cover}
+.hero-content{max-width:580px}
+.hero h1{font-size:clamp(42px,6vw,68px)}
+.btn{border:0;border-radius:9px;padding:12px 17px;font-weight:700;font-size:12px}
+.primary{background:var(--gold);color:#19242b}
+.secondary{background:#344a56;color:white}
+.ghost{background:transparent;border:1px solid var(--line);color:white}
+.actions{display:flex;gap:10px;margin-top:23px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.stat,.card,.box{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.stat{padding:17px}
+.stat strong{font:700 27px Manrope;color:var(--gold)}
+.stat span{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:36px 0 18px}
+.section-head h2{margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.card{overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#b99768}
+.card-img{height:165px;background-size:cover;background-position:center}
+.card-body{padding:17px}
+.card-body h3{margin:0 0 8px}
+.card-body p{font-size:12px}
+.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--muted);font-size:11px}
+.text-btn{background:none;border:0;color:var(--gold);font-size:12px}
+.toolbar{display:flex;gap:10px;margin:23px 0;flex-wrap:wrap}
+.field{background:var(--panel);border:1px solid var(--line);border-radius:9px;color:white;padding:12px;outline:none;min-width:180px}
+.field:focus{border-color:var(--gold)}
+.style-symbol{height:115px;background:linear-gradient(135deg,#344c58,#182832);display:grid;place-items:center;color:var(--gold);font:800 55px Manrope}
+.detail{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:25px;margin-top:20px}
+.lesson{display:flex;gap:16px;align-items:center;padding:17px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.lesson-number{background:#304550;color:var(--gold);padding:14px;border-radius:9px;font-weight:700}
+.lesson-info{flex:1}
+.lesson-info h3{margin:0}
+.lesson-info p{margin:5px 0}
+.studio{display:grid;grid-template-columns:270px 1fr;gap:15px}
+.box{padding:20px}
+.control{margin:18px 0}
+.control label{display:block;color:var(--muted);font-size:12px;margin-bottom:8px}
+.control input{width:100%;accent-color:var(--gold)}
+.control input[type=color]{height:40px}
+canvas{width:100%;background:#263b47;border-radius:10px}
+textarea{width:100%;min-height:150px;resize:vertical}
+.empty{padding:30px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+.quiz-option{display:block;width:100%;text-align:left;background:#263b47;color:white;border:1px solid var(--line);padding:14px;border-radius:9px;margin:9px 0}
+.quiz-option:hover{border-color:var(--gold)}
+.quiz-option.correct{border-color:#9cb8a4}
+footer{border-top:1px solid var(--line);margin-top:50px;padding:20px 0;color:#778991;font-size:10px;display:flex;justify-content:space-between}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}main{padding:0 22px}.studio{grid-template-columns:1fr}}
+@media(max-width:700px){aside{width:190px;padding:15px 10px}main{margin-left:190px;width:calc(100% - 190px);padding:0 12px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero{padding:22px;min-height:340px}.section-head{align-items:flex-start;gap:10px;flex-direction:column}header{height:60px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">ARCHITECT<small>ARCHITECTURE ACADEMY</small></div>
+  <div class="nav-title">НАВЧАННЯ</div>
+  <nav>
+    <button class="active" data-page="home">⌂　Огляд</button>
+    <button data-page="academy">▤　Академія</button>
+    <button data-page="styles">◫　Архітектурні стилі</button>
+    <button data-page="library">▧　Бібліотека споруд</button>
+    <button data-page="quiz">✳　Перевірка знань</button>
+  </nav>
+  <div class="nav-title">МАЙСТЕРНЯ</div>
+  <nav>
+    <button data-page="studio">⌗　Фасадна студія</button>
+    <button data-page="projects">▣　Мої проєкти</button>
+    <button data-page="notes">✎　Мої нотатки</button>
+  </nav>
+</aside>
+
+<main>
+<header><span id="crumb">ПЛАТФОРМА / ОГЛЯД</span><span>ACADEMY　●</span></header>
+
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">ОСВІТНЯ ПЛАТФОРМА НОВОГО ПОКОЛІННЯ</div>
+      <h1>Думай як<br>архітектор.</h1>
+      <p>Досліджуй історію архітектури, вивчай принципи проєктування та створюй власні архітектурні ідеї.</p>
+      <div class="actions">
+        <button class="btn primary" data-go="academy">Почати навчання ↗</button>
+        <button class="btn secondary" data-go="studio">Відкрити студію</button>
+      </div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><strong>15</strong><span>АРХІТЕКТУРНИХ СТИЛІВ</span></div>
+    <div class="stat"><strong>15</strong><span>ВИДАТНИХ СПОРУД</span></div>
+    <div class="stat"><strong>06</strong><span>НАВЧАЛЬНИХ МОДУЛІВ</span></div>
+    <div class="stat"><strong id="projectCount">0</strong><span>ТВОЇХ ПРОЄКТІВ</span></div>
+  </div>
+  <div class="section-head"><h2>Досліджуй архітектуру</h2><button class="text-btn" data-go="styles">Усі стилі →</button></div>
+  <div class="grid">
+    <article class="card"><div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1564399579883-451a5d44ec08?auto=format&fit=crop&w=800&q=80')"></div><div class="card-body"><h3>Архітектурні стилі</h3><p>Від античних храмів до сміливих форм сучасності.</p><div class="card-foot"><span>15 напрямків</span><button class="text-btn" data-go="styles">Дослідити →</button></div></div></article>
+    <article class="card"><div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=800&q=80')"></div><div class="card-body"><h3>Фасадна студія</h3><p>Експериментуй із поверхами, вікнами та кольорами.</p><div class="card-foot"><span>Практика</span><button class="text-btn" data-go="studio">Створити →</button></div></div></article>
+    <article class="card"><div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=800&q=80')"></div><div class="card-body"><h3>Академія</h3><p>Уроки про композицію, простір і матеріали.</p><div class="card-foot"><span>6 модулів</span><button class="text-btn" data-go="academy">Навчатися →</button></div></div></article>
+  </div>
+</section>
+
+<section class="page" id="academy">
+  <div class="eyebrow">НАВЧАЛЬНА ПРОГРАМА</div><h1>Академія</h1>
+  <p>Шість модулів про основи архітектури. Читай матеріали, виконуй завдання та відмічай завершені уроки.</p>
+  <div id="lessonList"></div>
+  <div id="lessonDetail"></div>
+</section>
+
+<section class="page" id="styles">
+  <div class="eyebrow">АРХІТЕКТУРНА ІСТОРІЯ</div><h1>Стилі та епохи</h1>
+  <p>Досліджуй архітектурні напрями, характерні ознаки та історію їхнього розвитку.</p>
+  <div class="toolbar"><input class="field" id="styleSearch" placeholder="Знайти стиль..."></div>
+  <div class="grid" id="styleGrid"></div>
+  <div id="styleDetail"></div>
+</section>
+
+<section class="page" id="library">
+  <div class="eyebrow">СВІТОВА АРХІТЕКТУРА</div><h1>Бібліотека споруд</h1>
+  <p>Відомі будівлі, їхні архітектурні особливості та місце в історії.</p>
+  <div class="toolbar"><input class="field" id="buildingSearch" placeholder="Назва або місто..."></div>
+  <div class="grid" id="buildingGrid"></div>
+</section>
+
+<section class="page" id="quiz">
+  <div class="eyebrow">САМОПЕРЕВІРКА</div><h1>Перевір знання</h1>
+  <p>Відповідай на запитання про архітектуру та перевір свій результат.</p>
+  <div class="box" id="quizBox" style="max-width:700px"></div>
+</section>
+
+<section class="page" id="studio">
+  <div class="eyebrow">ТВОРЧА МАЙСТЕРНЯ</div><h1>Фасадна студія</h1>
+  <p>Створи власну концепцію фасаду та збережи її у свої проєкти.</p>
+  <div class="studio">
+    <div class="box">
+      <h3>Параметри будівлі</h3>
+      <div class="control"><label>Кількість поверхів: <b id="floorValue">3</b></label><input id="floors" type="range" min="1" max="7" value="3"></div>
+      <div class="control"><label>Вікон на поверсі: <b id="windowValue">4</b></label><input id="windows" type="range" min="2" max="8" value="4"></div>
+      <div class="control"><label>Колір фасаду</label><input id="facadeColor" type="color" value="#c9b99e"></div>
+      <div class="control"><label>Колір вікон</label><input id="windowColor" type="color" value="#334d5b"></div>
+      <input class="field" id="designName" placeholder="Назва проєкту" style="width:100%">
+      <button class="btn primary" id="saveDesign" style="width:100%;margin-top:12px">Зберегти проєкт</button>
+      <button class="btn ghost" id="downloadDesign" style="width:100%;margin-top:9px">Завантажити PNG</button>
+    </div>
+    <div class="box">
+      <h3>Попередній перегляд</h3>
+      <canvas id="facade" width="900" height="600"></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="projects">
+  <div class="eyebrow">ОСОБИСТИЙ ПРОСТІР</div><h1>Мої проєкти</h1>
+  <p>Тут зберігаються твої фасадні концепції.</p>
+  <div class="grid" id="projectsGrid"></div>
+</section>
+
+<section class="page" id="notes">
+  <div class="eyebrow">ОСОБИСТИЙ ПРОСТІР</div><h1>Мої нотатки</h1>
+  <p>Записуй архітектурні ідеї, спостереження та думки після уроків.</p>
+  <div class="box" style="max-width:800px">
+    <input class="field" id="noteTitle" placeholder="Назва нотатки" style="width:100%">
+    <textarea class="field" id="noteText" placeholder="Твоя нотатка..." style="margin-top:12px;width:100%;min-height:150px"></textarea>
+    <button class="btn primary" id="saveNote">Зберегти нотатку</button>
+    <div id="notesList" style="margin-top:20px"></div>
+  </div>
+</section>
+
+<footer><span>© 2026 ARCHITECT — ARCHITECTURE ACADEMY</span><span>ВИВЧАЙ · ДОСЛІДЖУЙ · СТВОРЮЙ</span></footer>
+</main>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let projects=read('architect_projects',[]);
+let notes=read('architect_notes',[]);
+let completed=read('architect_completed',[]);
+
+const styles=[
+['Античний','VIII ст. до н. е. – V ст. н. е.','Гармонія, порядок і пропорції Стародавньої Греції та Риму.','Колони, фронтони, портики, симетрія.'],
+['Візантійський','IV–XV століття','Архітектура храмів із центральними куполами та мозаїками.','Куполи, паруси, мозаїки, центрична композиція.'],
+['Романський','X–XII століття','Масивна середньовічна архітектура з міцними формами.','Товсті стіни, округлі арки, вежі.'],
+['Готика','XII–XVI століття','Стиль, що прагнув висоти, світла та візуальної легкості.','Стрілчасті арки, вітражі, контрфорси, шпилі.'],
+['Ренесанс','XIV–XVI століття','Повернення до античної гармонії, геометрії та масштабу людини.','Симетрія, куполи, пілястри, пропорції.'],
+['Бароко','XVI–XVIII століття','Урочистий стиль із динамічними формами та багатим декором.','Криволінійні фасади, овали, скульптури.'],
+['Класицизм','XVII–XIX століття','Стриманість, логіка та звернення до античних зразків.','Колонади, фронтони, симетрія.'],
+['Неоготика','XIX століття','Відродження готичних форм у добу індустріалізації.','Шпилі, стрілчасті арки, декоративний камінь.'],
+['Модерн','Кінець XIX – початок XX ст.','Цілісність архітектури, інтер’єру та декоративного мистецтва.','Плавні лінії, рослинні мотиви, асиметрія.'],
+['Ар-деко','1920–1930-ті роки','Геометрична декоративність, ритм і виразний силует.','Ступінчасті об’єми, зигзаги, контрастні матеріали.'],
+['Модернізм','XX століття','Функція, конструкція та нові матеріали стають основою форми.','Скло, бетон, прості об’єми, стрічкові вікна.'],
+['Бруталізм','1950–1970-ті роки','Монументальна архітектура з акцентом на конструкцію.','Відкритий бетон, масивні об’єми.'],
+['Хай-тек','1970-ті – XXI ст.','Технології та інженерні системи стають частиною образу будівлі.','Метал, скло, зовнішні комунікації.'],
+['Деконструктивізм','Кінець XX – XXI ст.','Складні композиції, фрагментація та відчуття руху.','Асиметрія, ламані площини, незвичні об’єми.'],
+['Мінімалізм','XXI століття','Лаконічність, світло, матеріал і точність деталей.','Прості форми, чисті лінії, природні матеріали.']
+];
+
+const buildings=[
+['Парфенон','Афіни, Греція','Античний','Храм Афіни на Акрополі. Відомий доричними колонами.','photo-1603565816030-6b389eeb23cb'],
+['Пантеон','Рим, Італія','Античний','Римська споруда з великим бетонним куполом та окулюсом.','photo-1552832230-c0197dd311b5'],
+['Собор Святої Софії','Стамбул, Туреччина','Візантійський','Видатний приклад купольної архітектури.','photo-1541432901042-2d8bd64b4a9b'],
+['Кельнський собор','Кельн, Німеччина','Готика','Готичний собор із високими вежами та вітражами.','photo-1467269204594-9661b134dd2b'],
+['Санта-Марія-дель-Фйоре','Флоренція, Італія','Ренесанс','Собор із куполом Філіппо Брунеллескі.','photo-1533105079780-92b9be482077'],
+['Версальський палац','Версаль, Франція','Бароко','Палацовий комплекс із парадними інтер’єрами.','photo-1590490360182-c33d57733427'],
+['Бранденбурзькі ворота','Берлін, Німеччина','Класицизм','Монументальна споруда, натхненна античними пропілеями.','photo-1560969184-10fe8719e047'],
+['Вестмінстерський палац','Лондон, Велика Британія','Неоготика','Парламентський комплекс із виразним історичним силуетом.','photo-1513635269975-59663e0ac1ad'],
+['Будинок із химерами','Київ, Україна','Модерн','Споруда Владислава Городецького з декоративними скульптурами.','photo-1511818966892-d7d671e672a2'],
+['Крайслер-білдінг','Нью-Йорк, США','Ар-деко','Хмарочос зі ступінчастим завершенням.','photo-1480714378408-67cf0d13bc1b'],
+['Вілла Савой','Пуассі, Франція','Модернізм','Споруда Ле Корбюзьє, що демонструє принципи модернізму.','photo-1600607687920-4e2a09cf159d'],
+['Бостонська ратуша','Бостон, США','Бруталізм','Приклад монументальної громадської архітектури.','photo-1486406146926-c627a92ad1ab'],
+['Центр Помпіду','Париж, Франція','Хай-тек','Культурний центр із винесеними назовні інженерними системами.','photo-1508057198894-247b23fe5ade'],
+['Музей Ґуґгенгайма','Більбао, Іспанія','Деконструктивізм','Музей Френка Гері з динамічними об’ємами.','photo-1531058020387-3be344556be6'],
+['Павільйон Барселони','Барселона, Іспанія','Мінімалізм','Лаконічна композиція зі скла, сталі та каменю.','photo-1600607687939-ce8a6c25118c']
+];
+
+const lessons=[
+['Основи композиції','Композиція — це організація елементів у цілісну систему. В архітектурі вона допомагає зрозуміти, як об’єми, ритм, масштаб і пропорції працюють разом.','Знайди головний об’єм будівлі, додай другорядні частини та визнач вісь симетрії.'],
+['Масштаб і пропорції','Масштаб показує співвідношення споруди з людиною та оточенням. Пропорції описують співвідношення частин між собою.','Порівняй висоту дверей, вікон і поверхів.'],
+['Світло та простір','Світло формує настрій, підкреслює фактуру та допомагає орієнтуватися у просторі.','Подумай, як розташування вікон впливає на освітлення кімнати.'],
+['Матеріали','Матеріал впливає на міцність, довговічність, зовнішній вигляд та екологічність споруди.','Порівняй дерево, камінь, скло та бетон.'],
+['Фасад і ритм','Фасад — зовнішня площина будівлі. Ритм створюється повторенням вікон, колон та інших елементів.','Знайди повторюваний модуль на фасаді будівлі.'],
+['Планування','План показує організацію приміщень, зв’язки між ними та рух людей.','Визнач, де має бути вхід і як люди рухатимуться будівлею.']
+];
+
+const questions=[
+['Який елемент характерний для готики?',['Стрілчаста арка','Плоский дах','Скляний фасад'],0],
+['Що є основою модернізму?',['Надмірний декор','Функціональність','Готичні шпилі'],1],
+['Де розташований Парфенон?',['Рим','Афіни','Париж'],1],
+['Який стиль відомий геометричними формами 1920-х?',['Ар-деко','Романський','Бароко'],0],
+['Що таке фасад?',['План ділянки','Зовнішня площина будівлі','Фундамент'],1],
+['Який матеріал асоціюється з бруталізмом?',['Необроблений бетон','Шовк','Дерево'],0],
+['Що допомагає створити ритм?',['Випадковість','Повторення елементів','Відсутність вікон'],1],
+['Який стиль використовує плавні рослинні лінії?',['Модерн','Класицизм','Бруталізм'],0],
+['Для чого потрібен масштаб?',['Оцінити співвідношення з людиною','Вибрати назву','Порахувати кольори'],0],
+['Яка споруда є прикладом хай-теку?',['Центр Помпіду','Парфенон','Версаль'],0],
+['Що таке симетрія?',['Випадковість','Відповідність частин відносно осі','Велика висота'],1],
+['Який стиль повертався до античних принципів?',['Ренесанс','Готика','Деконструктивізм'],0]
+];
+
+function go(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ $('#crumb').textContent='ПЛАТФОРМА / '+id.toUpperCase();
+ if(id==='projects')renderProjects();
+ if(id==='notes')renderNotes();
+ window.scrollTo(0,0);
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+function renderStyles(){
+ const q=$('#styleSearch').value.toLowerCase();
+ $('#styleGrid').innerHTML=styles.map((s,i)=>({s,i})).filter(x=>x.s.join(' ').toLowerCase().includes(q)).map(({s,i})=>`
+ <article class="card"><div class="style-symbol">${String(i+1).padStart(2,'0')}</div><div class="card-body"><span class="eyebrow">${s[1]}</span><h3>${s[0]}</h3><p>${s[2]}</p><div class="card-foot"><span>${s[3].split(',').slice(0,2).join(',')}</span><button class="text-btn" onclick="showStyle(${i})">Детальніше →</button></div></div></article>`).join('');
+}
+function showStyle(i){
+ let s=styles[i];
+ $('#styleDetail').innerHTML=`<div class="detail"><div class="eyebrow">АРХІТЕКТУРНИЙ НАПРЯМ</div><h2>${s[0]}</h2><p>${s[2]}</p><h3>Характерні ознаки</h3><p>${s[3]}</p><p>Період розвитку: ${s[1]}</p></div>`;
+}
+$('#styleSearch').oninput=renderStyles;
+
+function renderBuildings(){
+ const q=$('#buildingSearch').value.toLowerCase();
+ $('#buildingGrid').innerHTML=buildings.filter(b=>b.join(' ').toLowerCase().includes(q)).map(b=>`
+ <article class="card"><div class="card-img" style="background-image:url('https://images.unsplash.com/${b[4]}?auto=format&fit=crop&w=800&q=80')"></div><div class="card-body"><span class="eyebrow">${b[2]}</span><h3>${b[0]}</h3><p>${b[3]}</p><div class="card-foot"><span>⌖ ${b[1]}</span></div></div></article>`).join('');
+}
+$('#buildingSearch').oninput=renderBuildings;
+
+function renderLessons(){
+ $('#lessonList').innerHTML=lessons.map((l,i)=>`
+ <div class="lesson"><div class="lesson-number">${String(i+1).padStart(2,'0')}</div><div class="lesson-info"><h3>${l[0]}</h3><p>${completed.includes(i)?'Завершено ✓':'Навчальний модуль'}</p></div><button class="btn secondary" onclick="showLesson(${i})">Відкрити →</button></div>`).join('');
+}
+function showLesson(i){
+ let l=lessons[i];
+ $('#lessonDetail').innerHTML=`<div class="detail"><div class="eyebrow">УРОК ${i+1} / 6</div><h2>${l[0]}</h2><p>${l[1]}</p><h3>Практичне завдання</h3><p>${l[2]}</p><button class="btn primary" onclick="completeLesson(${i})">${completed.includes(i)?'Уже завершено ✓':'Позначити завершеним ✓'}</button></div>`;
+}
+function completeLesson(i){
+ if(!completed.includes(i))completed.push(i);
+ save('architect_completed',completed);renderLessons();showLesson(i);
+}
+
+let quizIndex=0,score=0,answered=false;
+function renderQuiz(){
+ if(quizIndex>=questions.length){
+  $('#quizBox').innerHTML=`<h2>Тест завершено!</h2><h1 style="color:var(--gold)">${score} / ${questions.length}</h1><p>Ти правильно відповів на ${score} запитань.</p><button class="btn primary" onclick="startQuiz()">Пройти ще раз</button>`;
+  return;
+ }
+ let q=questions[quizIndex];answered=false;
+ $('#quizBox').innerHTML=`<p>ЗАПИТАННЯ ${quizIndex+1} / ${questions.length}</p><h2>${q[0]}</h2><div>${q[1].map((a,i)=>`<button class="quiz-option" data-answer="${i}">${a}</button>`).join('')}</div><p id="feedback"></p><button class="btn primary" id="next" disabled>Наступне →</button>`;
+ document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{
+  if(answered)return;answered=true;
+  let n=+b.dataset.answer;
+  if(n===q[2]){score++;b.classList.add('correct');$('#feedback').textContent='Правильно!';}
+  else{$('[data-answer="'+q[2]+'"]').classList.add('correct');$('#feedback').textContent='Спробуй запам’ятати правильну відповідь.';}
+  $('#next').disabled=false;
+ });
+ $('#next').onclick=()=>{quizIndex++;renderQuiz();};
+}
+function startQuiz(){quizIndex=0;score=0;renderQuiz();}
+
+const canvas=$('#facade'),ctx=canvas.getContext('2d');
+function draw(){
+ let floors=+$('#floors').value,windows=+$('#windows').value;
+ $('#floorValue').textContent=floors;$('#windowValue').textContent=windows;
+ let W=canvas.width,H=canvas.height;
+ ctx.clearRect(0,0,W,H);
+ let sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#405b69');sky.addColorStop(1,'#1c303b');
+ ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#17252d';ctx.fillRect(0,H-45,W,45);
+ let bw=490,bh=floors*65+45,x=(W-bw)/2,y=H-45-bh,fh=bh/floors;
+ ctx.fillStyle=$('#facadeColor').value;ctx.fillRect(x,y,bw,bh);
+ ctx.fillStyle='#9e8d73';ctx.fillRect(x-8,y-13,bw+16,14);
+ let gap=bw/(windows+1);
+ for(let r=0;r<floors;r++)for(let c=0;c<windows;c++){
+  let wx=x+gap*(c+1)-19,wy=y+12+r*fh+12;
+  ctx.fillStyle=$('#windowColor').value;ctx.fillRect(wx,wy,38,38);
+  ctx.strokeStyle='#b9c4c2';ctx.strokeRect(wx,wy,38,38);
+  ctx.beginPath();ctx.moveTo(wx+19,wy);ctx.lineTo(wx+19,wy+38);ctx.stroke();
+ }
+ ctx.fillStyle='#765a42';ctx.fillRect(W/2-20,H-90,40,45);
+ ctx.fillStyle='#f0e8d7';ctx.font='15px Manrope';ctx.fillText('ARCHITECT / STUDY MODEL',25,32);
+}
+['floors','windows','facadeColor','windowColor'].forEach(id=>$('#'+id).addEventListener('input',draw));
+
+$('#saveDesign').onclick=()=>{
+ let name=$('#designName').value.trim()||'Моя концепція';
+ projects.unshift({name,floors:$('#floors').value,windows:$('#windows').value,color:$('#facadeColor').value,date:new Date().toLocaleDateString('uk-UA')});
+ save('architect_projects',projects);updateCount();alert('Проєкт збережено!');
+};
+$('#downloadDesign').onclick=()=>{
+ let a=document.createElement('a');a.download='architect-facade.png';a.href=canvas.toDataURL();a.click();
+};
+function renderProjects(){
+ $('#projectsGrid').innerHTML=projects.length?projects.map((p,i)=>`<article class="card"><div class="style-symbol">A${i+1}</div><div class="card-body"><h3>${escapeText(p.name)}</h3><p>${p.floors} поверхи · ${p.windows} вікон</p><div class="card-foot"><span>${p.date}</span><button class="text-btn" onclick="deleteProject(${i})">Видалити ×</button></div></div></article>`).join(''):'<div class="empty">Поки що проєктів немає. Створи перший у фасадній студії.</div>';
+}
+function deleteProject(i){projects.splice(i,1);save('architect_projects',projects);renderProjects();updateCount();}
+function updateCount(){$('#projectCount').textContent=projects.length;}
+function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+$('#saveNote').onclick=()=>{
+ let title=$('#noteTitle').value.trim(),text=$('#noteText').value.trim();
+ if(!title||!text){alert('Заповни назву та текст.');return;}
+ notes.unshift({title,text,date:new Date().toLocaleDateString('uk-UA')});save('architect_notes',notes);
+ $('#noteTitle').value='';$('#noteText').value='';renderNotes();
+};
+function renderNotes(){
+ $('#notesList').innerHTML=notes.length?notes.map((n,i)=>`<div class="lesson"><div class="lesson-info"><h3>${escapeText(n.title)}</h3><p>${escapeText(n.text)}</p></div><button class="btn ghost" onclick="deleteNote(${i})">×</button></div>`).join(''):'<div class="empty">Нотаток поки немає.</div>';
+}
+function deleteNote(i){notes.splice(i,1);save('architect_notes',notes);renderNotes();}
+
+renderStyles();renderBuildings();renderLessons();renderQuiz();draw();updateCount();renderNotes();
+</script>
+</body>
+</html>
